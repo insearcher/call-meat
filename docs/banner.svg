@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="Inter, 'Noto Sans', 'DejaVu Sans', Arial, sans-serif">
+  <defs>
+    <radialGradient id="glow" cx="25%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#4a1a1c"/><stop offset="1" stop-color="#17100f"/>
+    </radialGradient>
+    <linearGradient id="meat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2485a"/><stop offset="1" stop-color="#a81f38"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+  <g transform="translate(318 330)">
+    <path id="steak" d="M-190 -60 C-200 -170 -70 -205 30 -180 C130 -155 215 -120 205 -10 C196 80 150 95 120 145 C85 205 -20 215 -95 170 C-170 125 -182 40 -190 -60 Z" fill="#7c1629" transform="translate(8 16)"/>
+    <path d="M-190 -60 C-200 -170 -70 -205 30 -180 C130 -155 215 -120 205 -10 C196 80 150 95 120 145 C85 205 -20 215 -95 170 C-170 125 -182 40 -190 -60 Z" fill="url(#meat)" stroke="#fbe6d4" stroke-width="22" stroke-linejoin="round"/>
+    <g fill="none" stroke="#f7a9ae" stroke-width="7" stroke-linecap="round" opacity=".75">
+      <path d="M-150 -70 C-135 -110 -110 -125 -78 -132"/><path d="M-148 20 C-140 60 -120 95 -92 118"/>
+      <path d="M70 -132 C110 -122 145 -100 160 -66"/><path d="M160 10 C150 48 120 62 100 100"/>
+      <path d="M-30 160 C0 170 35 166 58 148"/>
+    </g>
+    <g transform="rotate(-38)">
+      <path d="M-98 34 C-60 -46 60 -46 98 34" fill="none" stroke="#fff6ea" stroke-width="44" stroke-linecap="round"/>
+      <rect x="-134" y="6" width="74" height="62" rx="20" fill="#fff6ea"/><rect x="60" y="6" width="74" height="62" rx="20" fill="#fff6ea"/>
+      <path d="M-116 54 H-78 M78 54 H116" stroke="#d9b9a0" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#ffb443" stroke-width="13" stroke-linecap="round">
+    <path d="M478 118 C508 134 530 158 542 190"/><path d="M500 72 C548 96 582 134 598 184"/>
+  </g>
+  <g fill="#fff6ea">
+    <text x="630" y="278" font-size="112" font-weight="800" letter-spacing="-4">call-meat</text>
+    <text x="634" y="342" font-size="30" fill="#f0cdb8">Your agent finishes. Your phone rings.</text>
+    <text x="634" y="388" font-size="30" fill="#f0cdb8">You talk it over with ChatGPT Dot.</text>
+  </g>
+  <rect x="634" y="440" width="560" height="68" rx="14" fill="#0c0807" stroke="#5a2a2c"/>
+  <text x="660" y="483" font-size="24" font-family="'DejaVu Sans Mono', monospace" fill="#fff6ea"><tspan fill="#ffb443">$</tspan> call-meat call "Ship it or wait?"</text>
+</svg>

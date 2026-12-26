@@ -1,0 +1,34 @@
+#!/bin/sh
+# call-meat in Docker. To use it from any folder: ln -s "$PWD/call-meat" ~/.local/bin/call-meat
+set -e
+cd "$(dirname "$(readlink -f "$0")")"
+file=/data/config/config.toml
+
+case "${1:-help}" in
+    setup | login) docker compose run --rm --service-ports call-meat "$@" ;;
+    check) docker compose run --rm call-meat check ;;
+    start) docker compose up --detach --build ;;
+    stop) docker compose down ;;
+    logs) docker compose logs --no-log-prefix --follow ;;
+    call | status | cancel) docker compose exec -T call-meat call-meat "$@" ;;
+    config)
+        copy=$(mktemp)
+        trap 'rm -f "$copy"' EXIT
+        docker compose run --rm -T --entrypoint cat call-meat $file > "$copy"
+        ${EDITOR:-vi} "$copy"
+        docker compose run --rm -T --entrypoint sh call-meat -c "cat > $file" < "$copy"
+        echo "Saved. To apply: ./call-meat stop && ./call-meat start"
+        ;;
+    *)
+        cat <<'HELP'
+./call-meat setup                  ask for the settings, sign in, check
+./call-meat start | stop | logs    run the service, stop it, follow its log
+./call-meat call "BRIEF" [--source NAME] [--wait]
+./call-meat status [ID]            the queue or one call
+./call-meat cancel ID              drop a call that has not started
+./call-meat check                  test everything except the call itself
+./call-meat login chatgpt | telegram
+./call-meat config                 edit the settings
+HELP
+        ;;
+esac

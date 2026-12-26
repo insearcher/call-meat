@@ -1,0 +1,29 @@
+[project]
+name = "call-meat"
+version = "0.1.0"
+description = "Your agent finishes, your Telegram rings, and you talk it over with ChatGPT Dot."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+authors = [{ name = "Maxim Frolov" }]
+keywords = ["ai-agents", "chatgpt", "telegram", "voice", "human-in-the-loop"]
+dependencies = ["aiohttp>=3.11", "cryptg", "jeepney>=0.9", "py-tgcalls==3.0.1", "telethon>=1.46,<2"]
+[project.urls]
+Homepage = "https://github.com/insearcher/call-meat"
+Issues = "https://github.com/insearcher/call-meat/issues"
+[project.scripts]
+call-meat = "call_meat.cli:main"
+[dependency-groups]
+dev = ["numpy", "pytest>=8", "pytest-asyncio>=0.24", "ruff"]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC1"]
+ignore = ["E731", "ASYNC110"]

@@ -1,0 +1,29 @@
+name: Something doesn't work
+description: Setup, calls or sound
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out API keys, passwords, sign-in links and chat text.
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, and what did you get?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Output of `call-meat check`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Log of the call, if there was one
+      description: The last lines of `call-meat logs`
+      render: text
+  - type: input
+    attributes:
+      label: System
+      placeholder: macOS 26 on M2, Docker Desktop 28.3
+    validations:
+      required: true

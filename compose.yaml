@@ -1,0 +1,16 @@
+services:
+  call-meat:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 60s   # hang up and close the app first
+    shm_size: 1gb
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=docker/seccomp.json   # Docker's own profile plus user namespaces for the sandbox of the app
+    ports:
+      - "127.0.0.1:6097:6097"   # the screen for signing in, only while `login chatgpt` runs
+    volumes:
+      - data:/data
+volumes:
+  data:

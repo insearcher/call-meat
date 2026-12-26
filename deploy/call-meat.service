@@ -1,0 +1,19 @@
+# systemd user unit: ~/.config/systemd/user/call-meat.service
+# systemctl --user enable --now call-meat
+# To keep it running while you are signed out: loginctl enable-linger
+[Unit]
+Description=call-meat: agents call their owner
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/call-meat serve
+Restart=on-failure
+RestartSec=10
+# The service hangs up and closes the app itself
+KillMode=mixed
+TimeoutStopSec=60
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

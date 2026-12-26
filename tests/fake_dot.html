@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local stand-in for a Dot chat</title>
+<style>
+  body { padding: 10px 0 0 215px }
+  button { padding: 12px; font-size: 16px; margin: 6px }
+  article { margin-top: 210px }
+  footer { position: fixed; bottom: 65px; left: 45% }
+  form { position: fixed; bottom: 10px; left: 330px; display: flex }
+  #box { width: 560px; max-height: 60px; overflow: auto; border: 1px solid }
+  #box p { margin: 8px }
+</style>
+<header><ul><li>
+  <button aria-label="Start call" id="start" aria-pressed="false" aria-haspopup="dialog"><span>Demo start</span></button>
+</li></ul></header>
+<article><button aria-label="Start call">Ignore this button in the body</button></article>
+<footer><button hidden aria-label="Hang up" id="end">Demo end</button></footer>
+<form>
+  <div contenteditable="true" role="textbox" aria-label="Message" id="box"><p><br></p></div>
+  <button aria-label="Send" id="send" type="button">Demo send</button>
+</form>
+<script>
+  const start = document.getElementById("start"), end = document.getElementById("end");
+  let context, capture, interval;
+  start.onclick = async () => {
+    start.hidden = true;
+    end.hidden = false;
+    // Test only on an isolated null sink/source. No network, recording, or loopback.
+    // Like the real app: a short ring on its own stream before the voice.
+    const ring = new AudioContext(), bell = ring.createOscillator();
+    bell.frequency.value = 880;
+    bell.connect(ring.destination);
+    bell.start();
+    await new Promise(done => setTimeout(done, 1500));
+    ring.close();
+    context = new AudioContext();
+    const source = context.createOscillator(), gain = context.createGain();
+    source.frequency.value = 660;
+    gain.gain.value = 0.2;
+    source.connect(gain).connect(context.destination);
+    source.start();
+    capture = await navigator.mediaDevices.getUserMedia({
+      audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}
+    });
+    const fft = context.createAnalyser();
+    fft.fftSize = 4096;
+    context.createMediaStreamSource(capture).connect(fft);
+    const spectrum = new Float32Array(fft.frequencyBinCount);
+    let matches = 0;
+    interval = setInterval(() => {
+      fft.getFloatFrequencyData(spectrum);
+      const peak = Math.max(...spectrum);
+      const frequency = spectrum.indexOf(peak) * context.sampleRate / fft.fftSize;
+      const echo = spectrum[Math.round(660 * fft.fftSize / context.sampleRate)];
+      matches = peak > -45 && Math.abs(frequency - 440) < 14 && peak > echo + 20 ? matches + 1 : 0;
+      if (matches >= 5) end.setAttribute("aria-label", "End call");
+    }, 100);
+  };
+  const box = document.getElementById("box");
+  box.focus();
+  document.getElementById("send").onclick = () => {
+    // Shown as the page title, the only thing that a test can read without looking into the page.
+    document.title = "Sent " + box.innerText.trim();
+    box.innerHTML = "<p><br></p>";
+  };
+  end.onclick = () => {
+    clearInterval(interval);
+    capture?.getTracks().forEach(track => track.stop());
+    context?.close();
+    start.hidden = false;
+    end.hidden = true;
+  };
+</script>
