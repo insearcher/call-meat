@@ -75,7 +75,9 @@ Then say when you want to be called:
 
 > Fix the failing tests and call me when you're done.
 
-If you run agents in [BB](https://getbb.app), [Dot Bridge](https://github.com/insearcher/bb-plugin-dot-bridge) lets Dot look at their work and hand them tasks while you talk.
+### BB
+
+If you run agents in [BB](https://getbb.app), install the [plugin](bb-plugin/README.md) instead of the skill. Every thread gets **Call me when done** in its menu, and your agents can call from any connected machine. With [Dot Bridge](https://github.com/insearcher/bb-plugin-dot-bridge), Dot can also look at their work and hand them tasks while you talk.
 
 ## Commands
 

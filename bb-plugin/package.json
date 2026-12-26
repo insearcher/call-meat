@@ -1,0 +1,73 @@
+{
+  "name": "bb-plugin-call-meat",
+  "version": "0.1.0",
+  "description": "Your BB agent finishes, your Telegram rings, and you talk it over with ChatGPT Dot.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/insearcher/call-meat.git",
+    "directory": "bb-plugin"
+  },
+  "keywords": [
+    "bb-plugin",
+    "chatgpt",
+    "dot",
+    "voice",
+    "telegram",
+    "phone"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "call-meat",
+    "description": "Your agent finishes, your Telegram rings, and you talk it over with ChatGPT Dot.",
+    "branding": {
+      "icon": "./assets/phone.svg",
+      "experimental_icons": {
+        "phone": "./assets/phone.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "secondaryCategories": [
+      "cloud-and-remote"
+    ],
+    "screenshots": [
+      "./screenshots/menu.png",
+      "./screenshots/will-call.png"
+    ]
+  },
+  "scripts": {
+    "build": "bb plugin build .",
+    "check": "prettier --check \"*.{ts,tsx,json,md}\" lib tests && tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.0.0",
+    "better-sqlite3": "^13.2.0",
+    "cron-parser": "^5.12.0",
+    "hono": "^4.13.28",
+    "jsdom": "^27.0.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}

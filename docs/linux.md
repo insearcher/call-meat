@@ -28,3 +28,5 @@ If the app can't open its sign-in page, run `call-meat login chatgpt --browser`.
 ## Without installing system packages
 
 Unpack the app and the Ubuntu x64 packages of PulseAudio into folders of your own, then set `app` and `pulse_root` in `config.toml`.
+
+Ubuntu 24.04 and later let only programs with an AppArmor profile open the app's sandbox. The ChatGPT package installs that profile, an unpacked copy doesn't have it. If `call-meat check` says that the app is closed, install the package or use Docker.
