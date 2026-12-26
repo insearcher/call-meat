@@ -1,0 +1,41 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  RUN: docker run --rm -i --init --shm-size 1g --security-opt no-new-privileges:true --security-opt seccomp=docker/seccomp.json
+jobs:
+  container:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --target test -t test .
+      - run: $RUN test ruff check .
+      - name: Whole call with a local page and no accounts
+        run: $RUN test
+      - run: docker compose build
+      - name: The ChatGPT app opens on its private screen
+        run: $RUN --entrypoint python "$(docker compose config --images)" - < tests/open_app.py
+      - name: The service starts and answers
+        run: |
+          docker compose run --rm -T --entrypoint sh call-meat -c '
+            umask 077; mkdir /data/config; cd /data/config
+            echo "owner = \"@nobody\"" > config.toml
+            printf "TELEGRAM_API_ID=1\nTELEGRAM_API_HASH=none\n" > telegram.env'
+          ./call-meat start
+          sleep 3
+          ./call-meat status
+          ./call-meat stop
